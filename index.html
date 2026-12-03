@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Christmas Prize Roulette - Landscape Edition</title>
+    <style>
+        :root {
+            --bg-color: #064e3b;
+            --card-bg: #fef3c7;
+            --box-bg: #111827;
+            --box-text: #fef08a;
+            --active-color: #ef4444;
+        }
+
+        body {
+            margin: 0;
+            padding: 20px;
+            background-color: #042f1a;
+            font-family: 'Arial Rounded MT Bold', 'Helvetica Neue', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            box-sizing: border-box;
+        }
+
+        .game-container {
+            background-color: var(--bg-color);
+            width: 95vw;
+            max-width: 1200px;
+            border-radius: 24px;
+            padding: 30px;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.5);
+            text-align: center;
+            border: 5px solid #b91c1c;
+            box-sizing: border-box;
+        }
+
+        .header-card {
+            background-color: var(--card-bg);
+            border-radius: 16px;
+            padding: 16px 30px;
+            margin-bottom: 24px;
+            border: 3px solid #f59e0b;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .header-card h1 {
+            color: #b91c1c;
+            margin: 0;
+            font-size: 28px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .header-card p {
+            color: #1f2937;
+            margin: 0;
+            font-size: 16px;
+            font-weight: bold;
+        }
+
+        .grid-layout {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            grid-template-rows: repeat(4, 1fr);
+            gap: 15px;
+            margin-bottom: 30px;
+            position: relative;
+            height: 55vh;
+            min-height: 380px;
+        }
+
+        .prize-box {
+            background-color: var(--box-bg);
+            color: var(--box-text);
+            border: 3px solid #374151;
+            border-radius: 12px;
+            font-size: 24px;
+            font-weight: bold;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: all 0.05s ease;
+            user-select: none;
+        }
+
+        .prize-box.active {
+            background-color: var(--active-color);
+            color: #ffffff;
+            border-color: #ffffff;
+            box-shadow: 0 0 20px var(--active-color);
+            transform: scale(1.04);
+        }
+
+        .center-area {
+            grid-column: 2 / 5;
+            grid-row: 2 / 4;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: rgba(0, 0, 0, 0.1);
+            border-radius: 16px;
+            overflow: hidden;
+            padding: 0;
+        }
+
+        .center-logo {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            display: block;
+        }
+
+        .action-btn {
+            background: linear-gradient(180deg, #ef4444 0%, #b91c1c 100%);
+            color: white;
+            border: 3px solid #fef08a;
+            border-radius: 50px;
+            padding: 16px 64px;
+            font-size: 24px;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 6px 0 #7f1d1d, 0 10px 15px rgba(0,0,0,0.4);
+            transition: all 0.1s ease;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            min-width: 250px;
+        }
+
+        .action-btn:active {
+            transform: translateY(4px);
+            box-shadow: 0 2px 0 #7f1d1d, 0 4px 6px rgba(0,0,0,0.4);
+        }
+        
+        .action-btn:disabled {
+            background: #4b5563;
+            box-shadow: 0 4px 0 #1f2937;
+            border-color: #9ca3af;
+            cursor: not-allowed;
+            transform: translateY(2px);
+        }
+
+        .footer-text {
+            color: #fef08a;
+            margin-top: 24px;
+            font-size: 20px;
+            letter-spacing: 2px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="game-container">
+        <div class="header-card">
+            <h1>Mga Ka-Center Point,</h1>
+            <p>I-hide ang mga premyo at pindutin ang start! 🎁</p>
+        </div>
+
+        <div class="grid-layout">
+            <!-- Row 1 (Top Border) -->
+            <div class="prize-box" id="box-0">20</div>
+            <div class="prize-box" id="box-1">1,000</div>
+            <div class="prize-box" id="box-2">20</div>
+            <div class="prize-box" id="box-3">500</div>
+            <div class="prize-box" id="box-4">20</div>
+
+            <!-- Row 2 & 3 Side Borders -->
+            <div class="prize-box" id="box-13">500</div>
+            <!-- Landscape Center Area -->
+            <div class="center-area">
+                <img class="center-logo" src="DNC.png" alt="Logo">
+            </div>
+            <div class="prize-box" id="box-5">1,000</div>
+
+            <div class="prize-box" id="box-12">20</div>
+            <div class="prize-box" id="box-6">20</div>
+
+            <!-- Row 4 (Bottom Border) -->
+            <div class="prize-box" id="box-11">1,000</div>
+            <div class="prize-box" id="box-10">500</div>
+            <div class="prize-box" id="box-9">20</div>
+            <div class="prize-box" id="box-8">1,000</div>
+            <div class="prize-box" id="box-7">20</div>
+        </div>
+
+        <button class="action-btn" id="actionBtn">Hide</button>
+        
+        <div class="footer-text">Merry Christmas 🎄</div>
+    </div>
+
+    <script>
+        // Track layout mapped cleanly across a 5x4 landscape grid perimeter loop
+        const perimeterOrder = "0,1,2,3,4,5,6,7,8,9,10,11,12,13".split(",").map(Number);
+        
+        let defaultPrizes = ["20", "1,000", "20", "500", "20", "1,000", "20", "1,000", "20", "500", "1,000", "20", "500", "20"];
+        let currentPrizes = [...defaultPrizes];
+
+        let currentIndex = 0;
+        let gameInterval = null;
+        let gameState = "HIDE";
+        const speed = 60; 
+
+        const actionBtn = document.getElementById('actionBtn');
+
+        function updateGridDisplay(hidden = false) {
+            perimeterOrder.forEach((boxId, idx) => {
+                const element = document.getElementById(`box-${boxId}`);
+                element.innerText = hidden ? "?" : currentPrizes[idx];
+            });
+        }
+
+        function shufflePrizes() {
+            for (let i = currentPrizes.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [currentPrizes[i], currentPrizes[j]] = [currentPrizes[j], currentPrizes[i]];
+            }
+        }
+
+        function setInitialActive() {
+            document.getElementById(`box-${perimeterOrder[currentIndex]}`).classList.add('active');
+        }
+
+        function rotateColor() {
+            document.getElementById(`box-${perimeterOrder[currentIndex]}`).classList.remove('active');
+            currentIndex = (currentIndex + 1) % perimeterOrder.length;
+            document.getElementById(`box-${perimeterOrder[currentIndex]}`).classList.add('active');
+        }
+
+        function handleButtonClick() {
+            if (gameState === "HIDE") {
+                updateGridDisplay(true);
+                actionBtn.disabled = true;
+                
+                let rumbleCount = 0;
+                let rumbleInterval = setInterval(() => {
+                    shufflePrizes();
+                    rotateColor();
+                    rumbleCount++;
+                    if (rumbleCount >= 15) {
+                        clearInterval(rumbleInterval);
+                        actionBtn.disabled = false;
+                        gameState = "START";
+                        actionBtn.innerText = "Start";
+                    }
+                }, 80);
+            } 
+            else if (gameState === "START") {
+                gameState = "STOP";
+                actionBtn.innerText = "Stop";
+                gameInterval = setInterval(rotateColor, speed);
+            } 
+            else if (gameState === "STOP") {
+                clearInterval(gameInterval);
+                updateGridDisplay(false); 
+                
+                gameState = "HIDE";
+                actionBtn.innerText = "Hide";
+                
+                setTimeout(() => {
+                    const finalPrize = document.getElementById(`box-${perimeterOrder[currentIndex]}`).innerText;
+                    alert(`Congratulations! You won ₱${finalPrize}! 🎉`);
+                }, 100);
+            }
+        }
+
+        actionBtn.addEventListener('click', handleButtonClick);
+        setInitialActive();
+    </script>
+</body>
+</html>

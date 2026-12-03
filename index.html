@@ -258,9 +258,9 @@
         <div class="grid-layout">
             <!-- Row 1 (Top Border) -->
             <div class="prize-box" id="box-0">BOKYA!</div>
-            <div class="prize-box" id="box-1">BOKYA!</div>
+            <div class="prize-box" id="box-1">Try Again!</div>
             <div class="prize-box" id="box-2">Try Again!</div>
-            <div class="prize-box" id="box-3">Try Again!</div>
+            <div class="prize-box" id="box-3">100</div>
             <div class="prize-box" id="box-4">100</div>
 
             <!-- Row 2 & 3 Side Borders -->
@@ -271,15 +271,15 @@
             </div>
             <div class="prize-box" id="box-5">100</div>
 
-            <div class="prize-box" id="box-12">100</div>
-            <div class="prize-box" id="box-6">500</div>
+            <div class="prize-box" id="box-12">200</div>
+            <div class="prize-box" id="box-6">200</div>
 
             <!-- Row 4 (Bottom Border) -->
-            <div class="prize-box" id="box-11">500</div>
-            <div class="prize-box" id="box-10">500</div>
-            <div class="prize-box" id="box-9">1,000</div>
-            <div class="prize-box" id="box-8">1,000</div>
-            <div class="prize-box" id="box-7">500</div>
+            <div class="prize-box" id="box-11">200</div>
+            <div class="prize-box" id="box-10">200</div>
+            <div class="prize-box" id="box-9">500</div>
+            <div class="prize-box" id="box-8">500</div>
+            <div class="prize-box" id="box-7">1,000</div>
         </div>
 
         <button class="action-btn" id="actionBtn">Hide</button>
@@ -302,7 +302,7 @@
     <script>
         const perimeterOrder = "0,1,2,3,4,5,6,7,8,9,10,11,12,13".split(",").map(Number);
         
-        let defaultPrizes = ["BOKYA!", "BOKYA!", "Try Again!", "Try Again!", "100", "100", "100", "100", "500", "500", "500", "500", "1,000", "1,000"];
+        let defaultPrizes = ["BOKYA!", "Try Again!", "Try Again!", "100", "100", "100", "100", "200", "200", "200", "200", "500", "5000", "1,000"];
         let currentPrizes = [...defaultPrizes];
 
         let currentIndex = 0;

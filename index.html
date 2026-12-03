@@ -23,6 +23,7 @@
             align-items: center;
             min-height: 100vh;
             box-sizing: border-box;
+            overflow-x: hidden;
         }
 
         .game-container {
@@ -35,6 +36,7 @@
             text-align: center;
             border: 5px solid #b91c1c;
             box-sizing: border-box;
+            position: relative;
         }
 
         .header-card {
@@ -150,6 +152,99 @@
             font-size: 20px;
             letter-spacing: 2px;
         }
+
+        /* --- BIG WINNER BANNER POPUP OVERLAY STYLES --- */
+        .winner-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background-color: rgba(0, 0, 0, 0.85);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+
+        .winner-overlay.show {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .winner-card {
+            background: radial-gradient(circle, #b91c1c 0%, #7f1d1d 100%);
+            border: 8px solid #f59e0b;
+            border-radius: 32px;
+            padding: 40px 60px;
+            text-align: center;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.75), 0 0 40px #f59e0b;
+            transform: scale(0.7);
+            transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            max-width: 90%;
+            width: 650px;
+        }
+
+        .winner-overlay.show .winner-card {
+            transform: scale(1);
+        }
+
+        .winner-title {
+            color: #fef3c7;
+            font-size: 42px;
+            margin: 0 0 10px 0;
+            text-transform: uppercase;
+            text-shadow: 2px 4px 0px rgba(0,0,0,0.5);
+            letter-spacing: 1px;
+        }
+
+        .winner-subtitle {
+            color: #fef08a;
+            font-size: 22px;
+            margin: 0 0 30px 0;
+            font-weight: normal;
+        }
+
+        .prize-display {
+            background-color: #111827;
+            color: #ffffff;
+            font-size: 80px;
+            font-weight: bold;
+            padding: 20px 40px;
+            border-radius: 20px;
+            display: inline-block;
+            border: 4px solid #fef08a;
+            box-shadow: inset 0 0 20px rgba(239, 68, 68, 0.6), 0 10px 20px rgba(0,0,0,0.5);
+            margin-bottom: 35px;
+            letter-spacing: 1px;
+            animation: pulse-prize 1s infinite alternate;
+        }
+
+        @keyframes pulse-prize {
+            from { transform: scale(1); box-shadow: inset 0 0 20px rgba(239, 68, 68, 0.6), 0 10px 20px rgba(0,0,0,0.5); }
+            to { transform: scale(1.03); box-shadow: inset 0 0 30px rgba(239, 68, 68, 0.9), 0 10px 25px #ef4444; }
+        }
+
+        .close-modal-btn {
+            background: linear-gradient(180deg, #fef3c7 0%, #f59e0b 100%);
+            color: #7f1d1d;
+            border: 2px solid #ffffff;
+            padding: 14px 45px;
+            font-size: 22px;
+            border-radius: 40px;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.4);
+            text-transform: uppercase;
+            transition: transform 0.1s ease;
+        }
+
+        .close-modal-btn:active {
+            transform: scale(0.96);
+        }
     </style>
 </head>
 <body>
@@ -192,8 +287,19 @@
         <div class="footer-text">Merry Christmas 🎄</div>
     </div>
 
+    <!-- NOTIFICATION WINDOW PANEL -->
+    <div class="winner-overlay" id="winnerOverlay">
+        <div class="winner-card">
+            <h2 class="winner-title" id="winnerTitle">🎉 Congratulations! 🎉</h2>
+            <h3 class="winner-subtitle" id="winnerSubtitle">Ang napanalunan mong pamasko ay:</h3>
+            <div class="prize-display" id="prizeDisplay">₱0</div>
+            <div>
+                <button class="close-modal-btn" id="closeModalBtn">Play Again 🎁</button>
+            </div>
+        </div>
+    </div>
+
     <script>
-        // Track layout mapped cleanly across a 5x4 landscape grid perimeter loop
         const perimeterOrder = "0,1,2,3,4,5,6,7,8,9,10,11,12,13".split(",").map(Number);
         
         let defaultPrizes = ["BOKYA!", "BOKYA!", "Try Again!", "Try Again!", "100", "100", "100", "100", "500", "500", "500", "500", "1,000", "1,000"];
@@ -205,6 +311,11 @@
         const speed = 60; 
 
         const actionBtn = document.getElementById('actionBtn');
+        const winnerOverlay = document.getElementById('winnerOverlay');
+        const prizeDisplay = document.getElementById('prizeDisplay');
+        const winnerTitle = document.getElementById('winnerTitle');
+        const winnerSubtitle = document.getElementById('winnerSubtitle');
+        const closeModalBtn = document.getElementById('closeModalBtn');
 
         function updateGridDisplay(hidden = false) {
             perimeterOrder.forEach((boxId, idx) => {
@@ -260,14 +371,29 @@
                 gameState = "HIDE";
                 actionBtn.innerText = "Hide";
                 
+                const finalPrize = document.getElementById(`box-${perimeterOrder[currentIndex]}`).innerText;
+                
                 setTimeout(() => {
-                    const finalPrize = document.getElementById(`box-${perimeterOrder[currentIndex]}`).innerText;
-                    alert(`Congratulations! You won ₱${finalPrize}! 🎉`);
+                    if (finalPrize.includes("BOKYA") || finalPrize.includes("Try")) {
+                        winnerTitle.innerText = "🎄 Sayang! 🎄";
+                        winnerSubtitle.innerText = "Huwag mawalan ng pag-asa:";
+                        prizeDisplay.innerText = finalPrize;
+                    } else {
+                        winnerTitle.innerText = "🎉 Congratulations! 🎉";
+                        winnerSubtitle.innerText = "Ang napanalunan mong pamasko ay:";
+                        prizeDisplay.innerText = `₱${finalPrize}`;
+                    }
+                    winnerOverlay.classList.add('show');
                 }, 100);
             }
         }
 
         actionBtn.addEventListener('click', handleButtonClick);
+        
+        closeModalBtn.addEventListener('click', () => {
+            winnerOverlay.classList.remove('show');
+        });
+
         setInitialActive();
     </script>
 </body>

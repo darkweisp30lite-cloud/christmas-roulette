@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Infinite Name Spinwheel - Large Wheel & Slim Panel</title>
+    <style>
+        :root {
+            --primary-color: #4a90e2;
+            --stop-color: #ff4757;
+            --shuffle-color: #2ecc71;
+            --secondary-color: #f5a623;
+            --bg-color: #1e1e24;
+            --card-bg: #2a2a35;
+            --text-color: #ffffff;
+        }
+
+/* --- SNOWFLAKE ANIMATION STYLES --- */
+        .snow-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            pointer-events: none;
+            z-index: 9999;
+            overflow: hidden;
+        }
+
+        .snowflake {
+            position: absolute;
+            top: -10px;
+            color: #ffffff;
+            font-size: 1.5em;
+            user-select: none;
+            pointer-events: none;
+            animation: fall linear infinite, sway ease-in-out infinite;
+        }
+
+        /* Base falling speed & horizontal wind swaying */
+        @keyframes fall {
+            0% { top: -20px; }
+            100% { top: 105vh; }
+        }
+
+        @keyframes sway {
+            0%, 100% { transform: translateX(0); }
+            50% { transform: translateX(80px); }
+        }
+
+        /* Customizing different flakes for random variety */
+        .snowflake:nth-child(1) { left: 10%; animation-duration: 8s, 4s; animation-delay: 0s, 0s; font-size: 1.2rem; opacity: 0.8; }
+        .snowflake:nth-child(2) { left: 25%; animation-duration: 12s, 5s; animation-delay: 2s, 1s; font-size: 1rem; opacity: 0.5; }
+        .snowflake:nth-child(3) { left: 40%; animation-duration: 10s, 4s; animation-delay: 1s, 0.5s; font-size: 1.5rem; opacity: 0.9; }
+        .snowflake:nth-child(4) { left: 55%; animation-duration: 7s, 3s; animation-delay: 3s, 2s; font-size: 0.9rem; opacity: 0.6; }
+        .snowflake:nth-child(5) { left: 70%; animation-duration: 14s, 6s; animation-delay: 0s, 1.5s; font-size: 1.3rem; opacity: 0.7; }
+        .snowflake:nth-child(6) { left: 85%; animation-duration: 9s, 4s; animation-delay: 4s, 0s; font-size: 1.1rem; opacity: 0.8; }
+        .snowflake:nth-child(7) { left: 95%; animation-duration: 11s, 5s; animation-delay: 1.5s; font-size: 1.4rem; opacity: 0.4; }
+        .snowflake:nth-child(8) { left: 15%; animation-duration: 13s, 4s; animation-delay: 5s, 2s; font-size: 0.8rem; opacity: 0.6; }
+        .snowflake:nth-child(9) { left: 50%; animation-duration: 8s, 3s; animation-delay: 6s, 1s; font-size: 1.6rem; opacity: 0.85; }
+        .snowflake:nth-child(10) { left: 80%; animation-duration: 10s, 5s; animation-delay: 2.5s, 0s; font-size: 1.2rem; opacity: 0.75; }
+        .snowflake:nth-child(11) { left: 5%; animation-duration: 9s, 4.5s; animation-delay: 1s, 0.5s; font-size: 1.1rem; opacity: 0.65; }
+        .snowflake:nth-child(12) { left: 20%; animation-duration: 15s, 5.5s; animation-delay: 4s, 2s; font-size: 1.3rem; opacity: 0.7; }
+        .snowflake:nth-child(13) { left: 33%; animation-duration: 11s, 4s; animation-delay: 2.5s, 1s; font-size: 0.9rem; opacity: 0.5; }
+        .snowflake:nth-child(14) { left: 45%; animation-duration: 7.5s, 3.5s; animation-delay: 0.5s, 0s; font-size: 1.4rem; opacity: 0.85; }
+        .snowflake:nth-child(15) { left: 63%; animation-duration: 13.5s, 5s; animation-delay: 5s, 3s; font-size: 1rem; opacity: 0.6; }
+        .snowflake:nth-child(16) { left: 75%; animation-duration: 8.5s, 3.8s; animation-delay: 3.5s, 1.5s; font-size: 1.25rem; opacity: 0.75; }
+        .snowflake:nth-child(17) { left: 90%; animation-duration: 10.5s, 4.2s; animation-delay: 1.8s, 0.8s; font-size: 0.85rem; opacity: 0.45; }
+        .snowflake:nth-child(18) { left: 18%; animation-duration: 12.5s, 4.8s; animation-delay: 6s, 2.5s; font-size: 1.45rem; opacity: 0.9; }
+        .snowflake:nth-child(19) { left: 58%; animation-duration: 6.5s, 3.2s; animation-delay: 2s, 0.2s; font-size: 0.75rem; opacity: 0.55; }
+        .snowflake:nth-child(20) { left: 88%; animation-duration: 14s, 6s; animation-delay: 4.5s, 1.2s; font-size: 1.35rem; opacity: 0.8; }
+
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            display: flex;
+            flex-direction: row;
+            gap: 50px;
+            background: var(--card-bg);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            max-width: 1100px;
+            width: 100%;
+            align-items: center;
+            justify-content: center;
+        }
+
+        @media (max-width: 850px) {
+            .container {
+                flex-direction: column;
+                padding: 20px;
+                gap: 30px;
+            }
+        }
+
+        .wheel-container {
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .ticker {
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 0;
+            border-left: 18px solid transparent;
+            border-right: 18px solid transparent;
+            border-top: 35px solid #ff4757;
+            z-index: 10;
+            filter: drop-shadow(0px 4px 4px rgba(0,0,0,0.3));
+        }
+
+        canvas {
+            border-radius: 50%;
+            box-shadow: 0 0 25px rgba(0,0,0,0.5);
+            background: #fff;
+        }
+
+        .controls {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            width: 260px;
+            min-width: 260px;
+        }
+
+        /* Added Styling for the main title */
+        .main-title {
+            font-size: 2rem;
+            font-weight: 800;
+            text-align: center;
+            color: var(--primary-color);
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            text-shadow: 0 4px 10px rgba(74, 144, 226, 0.3);
+            border-bottom: 2px dashed #3e3e4f;
+            padding-bottom: 15px;
+            margin-bottom: 5px;
+        }
+
+        h2 {
+            font-size: 1.4rem;
+            color: var(--secondary-color);
+            margin-bottom: 5px;
+        }
+
+        textarea {
+            width: 100%;
+            height: 180px;
+            background: #1e1e24;
+            border: 2px solid #3e3e4f;
+            border-radius: 10px;
+            color: #fff;
+            padding: 12px;
+            font-size: 1rem;
+            resize: none;
+            outline: none;
+            transition: border 0.3s;
+        }
+
+        textarea:focus {
+            border-color: var(--primary-color);
+        }
+
+        .button-group {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .row-buttons {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn {
+            flex: 1;
+            color: white;
+            border: none;
+            padding: 14px;
+            font-size: 1rem;
+            font-weight: bold;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: transform 0.1s, filter 0.2s;
+        }
+
+        #spinBtn {
+            background: linear-gradient(135deg, #4a90e2, #357abd);
+            box-shadow: 0 5px 15px rgba(74, 144, 226, 0.4);
+        }
+
+        #stopBtn {
+            background: linear-gradient(135deg, #ff4757, #ff6b81);
+            box-shadow: 0 5px 15px rgba(255, 71, 87, 0.4);
+            display: none;
+        }
+
+        #shuffleBtn {
+            background: linear-gradient(135deg, #2ecc71, #27ae60);
+            box-shadow: 0 5px 15px rgba(46, 204, 113, 0.4);
+        }
+
+        .btn:hover {
+            filter: brightness(1.1);
+        }
+
+        .btn:active {
+            transform: scale(0.98);
+        }
+
+        .btn:disabled {
+            background: #555 !important;
+            box-shadow: none !important;
+            cursor: not-allowed;
+            filter: none;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            z-index: 100;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .modal.show {
+            display: flex;
+            opacity: 1;
+        }
+
+        .modal-content {
+            background: var(--card-bg);
+            padding: 40px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            transform: scale(0.8);
+            transition: transform 0.3s ease;
+            max-width: 400px;
+            width: 90%;
+            border: 2px solid var(--secondary-color);
+        }
+
+        .modal.show .modal-content {
+            transform: scale(1);
+        }
+
+        .modal h1 {
+            font-size: 2.5rem;
+            color: var(--secondary-color);
+            margin-bottom: 15px;
+            animation: celebrate 0.5s ease infinite alternate;
+        }
+
+        @keyframes celebrate {
+            from { transform: scale(1); }
+            to { transform: scale(1.05); }
+        }
+
+        .modal p {
+            font-size: 1.2rem;
+            margin-bottom: 25px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="wheel-container">
+            <div class="ticker"></div>
+            <canvas id="wheelCanvas" width="550" height="550"></canvas>
+        </div>
+
+        <div class="controls">
+            <!-- Added Title Element here -->
+            <h1 class="main-title">CPBS Roulette</h1>
+            
+            <div>
+                <h2>Participants</h2>
+                <p style="font-size: 0.85rem; color: #aaa; margin-bottom: 10px;">Enter one name per line</p>
+                <textarea id="namesInput"></textarea>
+            </div>
+            <div class="button-group">
+                <div class="row-buttons">
+                    <button id="spinBtn" class="btn">SPIN THE WHEEL</button>
+                    <button id="stopBtn" class="btn">STOP</button>
+                </div>
+                <button id="shuffleBtn" class="btn">SHUFFLE NAMES</button>
+            </div>
+        </div>
+    </div>
+
+<div class="snow-container">
+        <div class="snowflake">❄</div>
+        <div class="snowflake">❅</div>
+        <div class="snowflake">❆</div>
+        <div class="snowflake">❄</div>
+        <div class="snowflake">❅</div>
+        <div class="snowflake">❆</div>
+        <div class="snowflake">❄</div>
+        <div class="snowflake">❅</div>
+        <div class="snowflake">❄</div>
+        <div class="snowflake">❆</div>
+        <div class="snowflake">❄</div>
+        <div class="snowflake">❅</div>
+        <div class="snowflake">❆</div>
+        <div class="snowflake">❄</div>
+        <div class="snowflake">❅</div>
+        <div class="snowflake">❆</div>
+        <div class="snowflake">❄</div>
+        <div class="snowflake">❅</div>
+        <div class="snowflake">❄</div>
+        <div class="snowflake">❆</div>
+    </div>
+
+    <!-- Winner Modal -->
+    <div id="winnerModal" class="modal">
+        <div class="modal-content">
+            <p>🎉 IKAW NA! 🎉</p>
+            <h1 id="winnerName">Name</h1>
+            <button id="closeModalBtn" class="btn" style="background: var(--primary-color); padding: 10px 25px; font-size: 1rem;">Awesome!</button>
+        </div>
+    </div>
+
+    <script>
+        const canvas = document.getElementById('wheelCanvas');
+        const ctx = canvas.getContext('2d');
+        const namesInput = document.getElementById('namesInput');
+        const spinBtn = document.getElementById('spinBtn');
+        const stopBtn = document.getElementById('stopBtn');
+        const shuffleBtn = document.getElementById('shuffleBtn');
+        const winnerModal = document.getElementById('winnerModal');
+        const winnerName = document.getElementById('winnerName');
+        const closeModalBtn = document.getElementById('closeModalBtn');
+
+        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        function playTickSound() {
+            if (audioCtx.state === 'suspended') audioCtx.resume();
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(600, audioCtx.currentTime);
+            osc.frequency.exponentialRampToValueAtTime(100, audioCtx.currentTime + 0.05);
+            gain.gain.setValueAtTime(0.2, audioCtx.currentTime);
+            gain.gain.linearRampToValueAtTime(0.01, audioCtx.currentTime + 0.05);
+            osc.start();
+            osc.stop(audioCtx.currentTime + 0.05);
+        }
+
+        const colors = ['#f39c12', '#e74c3c', '#9b59b6', '#3498db', '#2ecc71', '#1abc9c', '#e67e22', '#34495e'];
+
+        let names = [];
+        let currentRotation = 0;
+        let isSpinning = false;
+        let isStopping = false; 
+        let animationFrameId = null;
+        let spinSpeed = 0; 
+        const maxSpeed = 0.25; 
+
+        function getNames() {
+            return namesInput.value.split('\n')
+                .map(name => name.trim())
+                .filter(name => name.length > 0);
+        }
+
+        function drawWheel() {
+            names = getNames();
+            const numSegments = names.length;
+            const centerX = canvas.width / 2;
+            const centerY = canvas.height / 2;
+            const radius = canvas.width / 2 - 12;
+
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            if (numSegments === 0) {
+                ctx.beginPath();
+                ctx.arc(centerX, centerY, radius, 0, 2 * Math.PI);
+                ctx.fillStyle = '#3e3e4f';
+                ctx.fill();
+                ctx.fillStyle = '#fff';
+                ctx.font = '18px sans-serif';
+ctx.textAlign = 'center';
+ctx.textBaseline = 'middle';
+ctx.fillText('Add names to start', centerX, centerY);
+return;
+}
+const segmentAngle = (2 * Math.PI) / numSegments;
+names.forEach((name, i) => {
+const startAngle = currentRotation + (i * segmentAngle);
+const endAngle = startAngle + segmentAngle;
+ctx.beginPath();
+ctx.moveTo(centerX, centerY);
+ctx.arc(centerX, centerY, radius, startAngle, endAngle);
+ctx.fillStyle = colors[i % colors.length];
+ctx.fill();
+ctx.lineWidth = 2.5;
+ctx.strokeStyle = '#2a2a35';
+ctx.stroke();
+ctx.save();
+ctx.translate(centerX, centerY);
+ctx.rotate(startAngle + segmentAngle / 2);
+ctx.textAlign = 'right';
+ctx.textBaseline = 'middle';
+ctx.fillStyle = '#fff';
+ctx.font = 'bold 18px sans-serif';
+let maxTextWidth = radius * 0.75;
+let displayName = name;
+if (ctx.measureText(displayName).width > maxTextWidth) {
+while (ctx.measureText(displayName + '...').width > maxTextWidth && displayName.length > 0) {
+displayName = displayName.slice(0, -1);
+}
+displayName += '...';
+}
+ctx.fillText(displayName, radius - 25, 0);
+ctx.restore();
+});
+ctx.beginPath();
+ctx.arc(centerX, centerY, 24, 0, 2 * Math.PI);
+ctx.fillStyle = '#ffffff';
+ctx.fill();
+ctx.lineWidth = 4;
+ctx.strokeStyle = '#2a2a35';
+ctx.stroke();
+}
+function getWinningIndex() {
+const segmentAngle = (2 * Math.PI) / names.length;
+const normalizedRotation = (currentRotation % (2 * Math.PI));
+const pointerAngle = (1.5 * Math.PI) - normalizedRotation;
+return Math.floor(((pointerAngle % (2 * Math.PI)) + (2 * Math.PI)) % (2 * Math.PI) / segmentAngle);
+}
+function spin() {
+if (isSpinning || names.length === 0) return;
+isSpinning = true;
+isStopping = false;
+spinBtn.style.display = 'none';
+stopBtn.style.display = 'block';
+stopBtn.disabled = false;
+shuffleBtn.disabled = true;
+namesInput.disabled = true;
+spinSpeed = maxSpeed;
+let lastSegmentIndex = -1;
+function animate() {
+if (isStopping) {
+spinSpeed *= 0.98;
+}
+currentRotation += spinSpeed;
+drawWheel();
+const activeIndex = getWinningIndex();
+if (activeIndex !== lastSegmentIndex && spinSpeed > 0.01) {
+playTickSound();
+lastSegmentIndex = activeIndex;
+}
+if (spinSpeed > 0.001) {
+animationFrameId = requestAnimationFrame(animate);
+} else {
+finalizeStop();
+}
+}
+animationFrameId = requestAnimationFrame(animate);
+}
+function initiateStop() {
+if (!isSpinning || isStopping) return;
+isStopping = true;
+stopBtn.disabled = true;
+}
+function finalizeStop() {
+cancelAnimationFrame(animationFrameId);
+isSpinning = false;
+isStopping = false;
+stopBtn.style.display = 'none';
+spinBtn.style.display = 'block';
+shuffleBtn.disabled = false;
+namesInput.disabled = false;
+const finalWinnerIndex = getWinningIndex();
+announceWinner(finalWinnerIndex);
+}
+function shuffleNames() {
+if (isSpinning) return;
+let currentNames = getNames();
+if (currentNames.length <= 1) return;
+for (let i = currentNames.length - 1; i > 0; i--) {
+const j = Math.floor(Math.random() * (i + 1));
+[currentNames[i], currentNames[j]] = [currentNames[j], currentNames[i]];
+}
+namesInput.value = currentNames.join('\n');
+drawWheel();
+}
+function announceWinner(index) {
+winnerName.textContent = names[index];
+winnerModal.classList.add('show');
+}
+namesInput.addEventListener('input', drawWheel);
+spinBtn.addEventListener('click', spin);
+stopBtn.addEventListener('click', initiateStop);
+shuffleBtn.addEventListener('click', shuffleNames);
+closeModalBtn.addEventListener('click', () => winnerModal.classList.remove('show'));
+drawWheel();
+
+    </script>
+</body>
+</html>
